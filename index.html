@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de factoraje | Ábaco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="summary-pdf.js" defer></script>
+<script src="calculator.js" defer></script>
+</head>
+<body>
+<div class="masthead">
+<nav class="top"><a class="brand" href="index.html"><img src="abaco-logo.png" alt="Ábaco" width="328" height="120"></a><a href="confirmation.html">Ver confirmación de ejemplo</a></nav>
+<header><h1>Simulador de <em>factoraje</em></h1><p>Calcula cuánto puedes recibir, cuánto cuesta y cuánto recibirás cuando pague tu cliente.</p></header>
+</div>
+<main>
+<nav class="product-tabs" aria-label="Herramientas"><a href="index.html" aria-current="page">Simulador de factoraje</a><a href="planner.html">Planificador de liquidez <span>Demo</span></a></nav>
+<div class="layout">
+<section class="lead" aria-label="Anticipo estimado">
+<p id="advance-label">Anticipo si se aprueba hoy</p>
+<p class="hero" id="advance">US$ –</p>
+<div class="invoice-bar" role="img" aria-label="Distribución de la factura" id="invoice-bar"><span></span><span></span><span></span></div>
+<ul class="visual-key invoice-key" id="invoice-key" aria-label="Leyenda de distribución"><li class="key-advance">Anticipo</li><li class="key-cost" id="invoice-cost-key">Costo total</li><li class="key-remainder" id="invoice-remainder-key">Recibes después</li></ul>
+</section>
+<section class="inputs" aria-label="Datos de la factura">
+<h2>Datos de la factura</h2>
+<div class="modes">
+<label><input type="radio" name="journey" value="new" checked>Voy a anticipar</label>
+<label><input type="radio" name="journey" value="funded">Ya anticipé</label>
+</div>
+<div id="funded" hidden>
+<p>Usa los datos originales de tu operación.</p>
+<button id="sample" type="button">Cargar operación de ejemplo</button>
+<p id="sample-note" hidden>Operación ficticia de la confirmación de desembolso.</p>
+<label for="approval">Fecha de aprobación original</label><input id="approval" type="date">
+</div>
+<label for="amount">Valor de la factura</label>
+<div class="amount"><span aria-hidden="true">US$</span><input id="amount" type="text" inputmode="decimal" value="10.000" aria-describedby="amount-help"></div>
+<small id="amount-help">Ingresa el valor total en USD.</small>
+<label for="term">Plazo desde la aprobación <output id="term-label" for="term"></output></label>
+<div class="term-control"><input id="term" type="range" min="30" max="120" step="1" value="60"><span class="term-markers" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+<div class="ends"><span>30 días</span><span>120 días</span></div>
+<label for="due">Vencimiento contractual</label><input id="due" type="date">
+<h2 class="late-heading">Simula un atraso</h2>
+<p class="late-intro">Sabemos que a veces los pagos no llegan cuando esperas. Calcula cuánto podría costarte un atraso.</p>
+<div class="chips" aria-label="Escenarios de atraso">
+<button type="button" data-delay="0">A tiempo</button><button type="button" data-delay="10">10 días</button><button type="button" data-delay="20">20 días</button><button type="button" data-delay="30">30 días</button>
+</div>
+<div class="date-inputs">
+<div><label for="late">Días de atraso</label><input id="late" type="number" min="0" max="30" step="1" aria-describedby="late-limit" inputmode="numeric" value="0"></div>
+<div><label for="expected">Fecha de pago simulada</label><input id="expected" type="date" aria-describedby="late-limit"></div>
+</div>
+<p class="late-limit" id="late-limit"><strong>Puedes simular hasta 30 días de atraso.</strong> Si tu cliente se atrasa más, tu empresa debe cubrir el saldo pendiente. Ábaco te confirma cuánto debes pagar y qué cargos aplican.</p>
+<p id="error" role="status"></p>
+</section>
+<section class="results" aria-label="Resumen de la operación">
+<div class="totals">
+<div><span>Costo total estimado</span><strong id="total"></strong></div>
+<div><span>Recibes cuando tu cliente paga</span><strong id="remainder"></strong></div>
+</div>
+<p id="notice" class="notice" role="status"></p>
+<p id="quote-repayment" class="quote-repayment" hidden><strong>Atrasos de más de 30 días.</strong> <span></span></p>
+<h2>Detalle de costos</h2>
+<dl><div><dt>Interés del plazo</dt><dd id="interest"></dd></div><div><dt>Comisión</dt><dd id="commission"></dd></div><div><dt>Cargo por atraso</dt><dd id="penalty"></dd></div></dl>
+<h2>Fechas de la operación</h2>
+<div class="rail" id="rail" aria-hidden="true"><i></i><i></i><i></i></div>
+<ul class="visual-key" id="rail-key" aria-label="Leyenda de fechas"><li class="key-advance">Aprobación</li><li class="key-due">Vencimiento</li><li class="key-remainder" id="rail-payment-key">Pago simulado a tiempo</li></ul>
+<dl><div><dt>Aprobación</dt><dd id="start-date"></dd></div><div><dt>Vencimiento contractual</dt><dd id="deadline"></dd></div><div><dt>Pago simulado del comprador</dt><dd id="payment"></dd></div></dl>
+<p id="remainder-note">Ábaco guarda el 15 % de la factura. Cuando tu cliente paga, te entrega ese monto menos los costos.</p>
+<div class="actions"><button id="preview-button" class="primary" type="button">Compartir por WhatsApp</button><button type="button" id="request">Solicitar anticipo</button></div>
+<p id="request-note" hidden>Demostración del siguiente paso. Ábaco confirmaría la elegibilidad y las condiciones antes de recibir una solicitud.</p>
+<div id="preview" class="preview" hidden><h2>Vista previa del mensaje</h2><pre id="message"></pre><p>Para enviar el resumen como archivo, elige WhatsApp en el menú de compartir.</p><div class="actions"><button type="button" id="share-pdf">Compartir PDF</button><button type="button" id="download-pdf">Descargar PDF</button><a class="action" id="share" target="_blank" rel="noopener noreferrer">Enviar solo texto por WhatsApp</a></div><small id="pdf-status" role="status"></small></div>
+<small>Simulación en USD. Usa días calendario y un mes de 30 días.</small>
+</section>
+</div>
+</main>
+<footer class="app-footer"><a href="analytics.html">Vista interna</a></footer>
+</body>
+</html>

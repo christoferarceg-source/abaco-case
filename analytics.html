@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista interna | Ábaco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<div class="masthead">
+<nav class="top"><a class="brand" href="index.html"><img src="abaco-logo.png" alt="Ábaco" width="328" height="120"></a><a href="confirmation.html">Ver confirmación de ejemplo</a></nav>
+<header><h1>Panorama del <em>simulador</em></h1><p>Vista interna de demostración con métricas sintéticas.</p></header>
+</div>
+<main>
+<nav class="product-tabs" aria-label="Herramientas"><a href="index.html">Simulador de factoraje</a><a href="planner.html">Planificador de liquidez <span>Demo</span></a></nav>
+<div class="metric-filters">
+<div class="chips" role="group" aria-label="Segmento"><button data-cohort="all" type="button">Todos</button><button data-cohort="existing" type="button">Clientes actuales</button><button data-cohort="prospect" type="button">Prospectos</button></div>
+<div class="chips" role="group" aria-label="Periodo"><button data-period="7" type="button">7 días</button><button data-period="30" type="button">30 días</button><button data-period="90" type="button">90 días</button></div>
+</div>
+<p class="sr-only" id="metric-status" role="status"></p>
+<div class="metric-grid">
+<section class="planner-card"><h2>Simulaciones iniciadas</h2><strong id="started"></strong><small class="metric-formula">Simulaciones que se iniciaron en el periodo.</small></section>
+<section class="planner-card"><h2>Tasa de finalización</h2><strong id="completion"></strong><small class="metric-formula">Simulaciones completadas ÷ iniciadas.</small></section>
+<section class="planner-card"><h2>Intención de financiación</h2><strong id="intent"></strong><small class="metric-formula">Clics en «Solicitar anticipo» ÷ simulaciones iniciadas.</small></section>
+<section class="planner-card"><h2>Contactos por cliente activo</h2><strong id="support-rate"></strong><small class="metric-formula">Consultas sobre factoraje ÷ clientes activos.</small></section>
+<section class="planner-card"><h2>Tasa de inicio</h2><strong id="start-rate"></strong><small class="metric-formula">Simulaciones iniciadas ÷ visitas al sitio.</small></section>
+<section class="planner-card"><h2>Tasa de envío por WhatsApp</h2><strong id="share-rate"></strong><small class="metric-formula">Simulaciones compartidas por WhatsApp ÷ completadas.</small></section>
+<section class="planner-card"><h2>Tasa de solicitud de financiación</h2><strong id="request-rate"></strong><small class="metric-formula">Solicitudes enviadas ÷ simulaciones completadas.</small></section>
+<section class="planner-card"><h2>Conversión a desembolso</h2><strong id="funding-rate"></strong><small class="metric-formula">Operaciones desembolsadas ÷ simulaciones completadas.</small></section>
+</div>
+<div class="planner-grid">
+<section class="planner-card"><h2>De la simulación a la intención</h2><p>Acciones sobre el total de simulaciones iniciadas. Los clics y las acciones posteriores se cuentan por simulación.</p><div id="funnel"></div></section>
+<section class="planner-card"><h2>¿Qué genera las consultas?</h2><p>Distribución de las 1.000 consultas en los 30 días del caso.</p><div id="topics"></div></section>
+</div>
+<section class="planner-card channel-card">
+<h2>Comparación por canal</h2>
+<p>Canal desde el que se abrió el simulador.</p>
+<div class="table-scroll" tabindex="0" aria-label="Tabla de métricas sintéticas por canal">
+<table><thead><tr><th scope="col">Canal</th><th scope="col">Iniciadas</th><th scope="col">Completadas</th><th scope="col">Compartidas</th><th scope="col">Intención</th></tr></thead><tbody id="channel-rows"></tbody></table>
+</div>
+</section>
+</main>
+<footer class="app-footer"><a href="analytics.html" aria-current="page">Vista interna</a></footer>
+</body>
+</html>

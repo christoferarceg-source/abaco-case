@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de liquidez | Ábaco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="calculator.js" defer></script>
+<script src="planner.js" defer></script>
+</head>
+<body>
+<div class="masthead">
+<nav class="top"><a class="brand" href="index.html"><img src="abaco-logo.png" alt="Ábaco" width="328" height="120"></a><a href="confirmation.html">Ver confirmación de ejemplo</a></nav>
+<header><h1>Planificación financiera <em>con IA</em></h1><p>Combina tu actividad bancaria y tus cuentas por cobrar para anticipar faltantes de efectivo.</p></header>
+</div>
+<main>
+<nav class="product-tabs" aria-label="Herramientas"><a href="index.html">Simulador de factoraje</a><a href="planner.html" aria-current="page">Planificador de liquidez <span>Demo</span></a></nav>
+<aside class="planner-note"><strong>Prototipo con datos sintéticos</strong><p>Este prototipo usa datos ficticios y reglas de ejemplo. La lectura de documentos, el análisis con IA y la validación de elegibilidad son capacidades propuestas.</p></aside>
+<div class="planner-grid">
+<section class="planner-card">
+<h2>Fuentes de información</h2>
+<div class="source-grid">
+<div><h3>Estados de cuenta</h3><p>Saldo disponible, ingresos históricos y patrones de pago, incluidos nómina, proveedores y gastos recurrentes.</p></div>
+<div><h3>Portafolio de facturas</h3><p>Facturas pendientes, montos, deudores y vencimientos para proyectar cobros e identificar opciones de factoraje.</p></div>
+</div>
+<button type="button" id="load-portfolio" class="portfolio-button">Cargar datos de ejemplo</button>
+<div id="portfolio" hidden><dl id="invoice-list"></dl></div>
+</section>
+<section class="planner-card">
+<h2>Tu necesidad de liquidez</h2>
+<label for="cash">Efectivo disponible (USD)</label><input id="cash" type="text" inputmode="decimal" value="12000">
+<label for="expenses">Gastos esperados en 60 días (USD)</label><input id="expenses" type="text" inputmode="decimal" value="20000">
+<label for="buffer">Colchón deseado (USD)</label><input id="buffer" type="text" inputmode="decimal" value="0">
+<div class="planner-gap"><span>Brecha con colchón</span><output id="gap" for="cash expenses buffer"></output></div>
+<p id="planner-error" role="status"></p>
+</section>
+</div>
+<section id="comparison" hidden class="planner-comparison">
+<div class="projection-heading">
+<h2 id="projection-title"></h2>
+<p id="position" role="status"></p>
+</div>
+<div class="projection-layout">
+<aside aria-labelledby="scenario-heading">
+<h3 id="scenario-heading">¿Cuánto margen quieres?</h3>
+<div class="scenario-grid" id="scenarios" role="group" aria-labelledby="scenario-heading"></div>
+</aside>
+<section class="planner-card forecast" aria-labelledby="forecast-heading">
+<div class="forecast-heading"><h3 id="forecast-heading">Tu proyección financiera</h3>
+<div class="forecast-legend"><span>Sin factoraje</span><span id="selected-legend">Con factoraje</span></div></div>
+<canvas aria-hidden="true" id="forecast-chart" width="900" height="290" aria-describedby="forecast-table"></canvas>
+<div class="forecast-table table-scroll" tabindex="0" aria-label="Saldos proyectados por fecha">
+<table id="forecast-table"><thead><tr><th scope="col">Saldo en USD</th><th scope="col">Hoy</th><th scope="col">30 días</th><th scope="col">60 días</th><th scope="col">90 días</th></tr></thead><tbody id="forecast-values"></tbody></table>
+</div>
+<div class="planner-note"><strong id="forecast-verdict"></strong><p id="forecast-explanation"></p></div>
+<details class="forecast-details"><summary>Ver supuestos de la proyección</summary><p>El ejemplo distribuye los gastos de los primeros 60 días en dos pagos: 35 % a 30 días y el resto a 60 días. A 90 días se cobran las tres facturas y se pagan US$ 3.000 en gastos adicionales. El anticipo se simula a 60 días y está sujeto a elegibilidad.</p></details>
+</section>
+</div>
+</section>
+<details class="planner-card workflow">
+<summary>Cómo funcionaría la planificación asistida por IA</summary>
+<ol>
+<li><strong>Recepción de documentos.</strong> El cliente autoriza el uso de estados de cuenta y su portafolio de facturas.</li>
+<li><strong>Extracción asistida por IA.</strong> Identifica montos, fechas, saldos, contrapartes y datos de facturas.</li>
+<li><strong>Conciliación asistida por IA.</strong> Vincula depósitos con facturas para excluir cobros ya recibidos.</li>
+<li><strong>Clasificación asistida por IA.</strong> Identifica nómina, proveedores y patrones recurrentes de ingresos y gastos.</li>
+<li><strong>Proyección de flujo asistida por IA.</strong> Combina cobros esperados, patrones históricos y gastos futuros confirmados por el cliente.</li>
+<li><strong>Detección de brechas.</strong> Identifica cuándo el saldo proyectado cae por debajo del mínimo deseado.</li>
+<li><strong>Optimización de escenarios.</strong> Compara combinaciones de facturas, fechas, costos y liquidez disponible.</li>
+<li><strong>Explicación asistida por IA.</strong> Comunica qué escenario cubriría la necesidad y qué supuestos podrían cambiar el resultado.</li>
+</ol>
+</details>
+</main>
+<footer class="app-footer"><a href="analytics.html">Vista interna</a></footer>
+</body>
+</html>
