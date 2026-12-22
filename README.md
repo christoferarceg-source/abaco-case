@@ -2,6 +2,8 @@
 
 Prototipo para el caso de Head of Product de Ábaco. Ayuda a las pymes a entender cuánto pueden recibir al anticipar una factura, cuánto cuesta la operación y qué pasa si su cliente paga tarde.
 
+**[Abrir el simulador en vivo](https://christoferarceg-source.github.io/abaco-case/)**
+
 ## Qué incluye
 
 - **Simulador.** Estima el anticipo, los costos y cuánto recibirás cuando pague tu cliente. Permite simular hasta 30 días de atraso y compartir el resumen por WhatsApp o como PDF.
